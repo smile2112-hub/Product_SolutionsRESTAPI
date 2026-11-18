@@ -1,102 +1,88 @@
-# Zest REST API
+# Product Solutions REST API
 
-A secure, production-ready backend RESTful API built with Java, Spring Boot, Spring Security, and JWT authentication. The service provides role-based access control (RBAC), token refresh mechanisms, product catalog management, Docker containerization, and automated test suites.
-
----
-
-## Features
-
-- **Authentication & Authorization**: Secure signup, login, and refresh token lifecycles using stateless JWTs and Spring Security.
-- **Role-Based Access Control**: Pre-configured user roles (`USER`, `ADMIN`) controlling access to administrative catalog management.
-- **Product & Inventory Management**: CRUD operations for managing products and catalog items.
-- **Error Handling**: Centralized exception handling via `@ControllerAdvice` (`GlobalExceptionHandler`) with standardized API error responses.
-- **API Documentation**: Interactive OpenAPI/Swagger documentation pre-configured.
-- **Container Ready**: Includes `Dockerfile` and `docker-compose.yml` for fast local and deployment setups.
-- **Testing**: Automated integration and unit tests covering services and security controllers.
-
----
+A secure Spring Boot REST API for product management, authentication, and role-based access control.
 
 ## Tech Stack
 
-- **Language**: Java 17+
-- **Framework**: Spring Boot 3.x (Spring MVC, Spring Data JPA, Spring Security)
-- **Security**: JWT (JSON Web Tokens) with Refresh Token support
-- **Database**: Relational Database (MySQL / PostgreSQL / H2 test profile)
-- **Documentation**: SpringDoc OpenAPI / Swagger UI
-- **DevOps**: Docker, Docker Compose
-- **Build Tool**: Apache Maven[cite: 1]
+- Java 17
+- Spring Boot 3
+- Spring Security with JWT
+- Spring Data JPA
+- MySQL
+- Maven
+- Docker and Docker Compose
+- Jenkins
 
----
-
-## Architecture & Directory Structure
+## Project Structure
 
 ```text
-com.zest.zest/
-├── config/        # OpenAPI and Spring Security filter chain configurations
-├── controller/    # REST endpoints (AuthController, ProductController)
-├── dto/           # Request and response payloads
-├── entity/        # JPA Entities (User, Role, RefreshToken, Product, Item)
-├── exception/     # Custom exceptions and GlobalExceptionHandler
-├── repository/    # Spring Data JPA repositories
-├── security/      # JWT service, custom UserDetailsService, JWT authentication filter
-└── service/       # Business logic interfaces and implementations
+src/main/java/com/zest/zest/
+├── config/
+├── controller/
+├── dto/
+├── entity/
+├── exception/
+├── repository/
+├── security/
+└── service/
+```
 
+## API Endpoints
 
+### Authentication
 
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `POST /api/auth/refresh-token`
 
-API Endpoints Overview
-Authentication (/api/auth)
-POST /api/auth/register — Register a new account
+### Products
 
-POST /api/auth/login — Authenticate credentials and receive Access & Refresh tokens
+- `GET /api/products`
+- `GET /api/products/{id}`
+- `POST /api/products`
+- `PUT /api/products/{id}`
+- `DELETE /api/products/{id}`
 
-POST /api/auth/refresh-token — Request a new JWT access token using a valid refresh token
+Interactive API documentation is available at `/swagger-ui.html` when the application is running.
 
-Products (/api/products)
-GET /api/products — Retrieve all products
+## Run Locally
 
-GET /api/products/{id} — Fetch product details by ID
+Prerequisites: JDK 17 and Docker (optional).
 
-POST /api/products — Create a product (requires admin authentication)
-
-PUT /api/products/{id} — Update product information (requires admin authentication)
-
-DELETE /api/products/{id} — Delete a product (requires admin authentication)
-
-Getting Started
-Prerequisites
-JDK 17 or higher
-
-Maven 3.8+ (or use the included ./mvnw)
-
-Docker & Docker Compose (optional for container run)
-
-Local Installation
-Clone the repository:
-
-Bash
-git clone [https://github.com/](https://github.com/)<your-username>/zest.git
-cd zest/zest
-Configure database credentials:
-Update your database URL, username, and password in src/main/resources/application.properties.
-
-Build the application:
-
-Bash
+```bash
 ./mvnw clean package
-Run the server:
-
-Bash
 ./mvnw spring-boot:run
-Running with Docker
-Run the entire application stack using Docker Compose:
+```
 
-Bash
+Configure the database and JWT settings with `DATABASE_URL`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, and `JWT_SECRET`.
+
+## Run with Docker Compose
+
+```bash
 docker compose up --build -d
-Running Tests
-Execute the automated test suite with Maven:
+```
 
-Bash
+The API is available on port `8080`, and MySQL is available on port `3306`.
+
+## Tests
+
+```bash
 ./mvnw test
-License
-This project is licensed under the MIT License.
+```
+
+## Jenkins CI/CD Pipeline
+
+The root `Jenkinsfile` provides the CI/CD flow:
+
+1. Check out the source code.
+2. Compile and test the application.
+3. Package the executable JAR.
+4. Build a Docker image.
+5. Push the image to a Docker registry for `main` builds.
+
+Configure these Jenkins environment variables or credentials:
+
+- `DOCKER_IMAGE`: registry image name, for example `your-user/product-solutions-rest-api`
+- `DOCKER_CREDENTIALS_ID`: Jenkins Docker Hub credentials ID
+
+The pipeline stages are displayed in Jenkins Blue Ocean and the classic Pipeline Stage View.
