@@ -12,6 +12,14 @@ services:
       DATABASE_USERNAME: root
       DATABASE_PASSWORD: root
       JWT_SECRET: U2VjcmV0S2V5QmFzZTY0RW5jb2RlZEF0THV0M3N0R0V0Q2hhbGw=
+      STORAGE_PROVIDER: ${STORAGE_PROVIDER:-local}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      AWS_S3_BUCKET: ${AWS_S3_BUCKET:-}
+      AWS_S3_PREFIX: ${AWS_S3_PREFIX:-product-files}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN:-}
+      BEDROCK_MODEL_ID: ${BEDROCK_MODEL_ID:-amazon.nova-lite-v1:0}
     depends_on:
       - mysql
     restart: unless-stopped
